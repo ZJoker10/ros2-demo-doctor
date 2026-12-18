@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+receipts/acceptance/
+receipts/repro_*.md
+receipts/quickstart_*.md

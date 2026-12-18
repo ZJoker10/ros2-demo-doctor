@@ -1,0 +1,7 @@
+checklist_version: 1
+case_id: bad-yaml
+discovery_grace_s: 1.0
+sample_wait_s: 0.5
+expect:
+  node: /demo_doctor_fixture
+  topic: [

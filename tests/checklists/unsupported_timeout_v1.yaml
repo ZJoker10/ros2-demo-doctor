@@ -1,0 +1,11 @@
+checklist_version: 1
+case_id: unsupported-timeout
+discovery_grace_s: 60.0
+sample_wait_s: 1.0
+expect:
+  node: /demo_doctor_fixture
+  topic:
+    name: /demo_doctor/state
+    type: std_msgs/msg/String
+    fresh_sample: true
+    min_samples: 1

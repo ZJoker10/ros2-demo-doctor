@@ -1,0 +1,11 @@
+== BEFORE: broken fixture ==
+$ scripts/generic_demo.sh broken receipts/sample_generic_broken.md
+PREFLIGHT PASS: loopback-only network namespace (lo UP); dedicated ROS_DOMAIN_ID=197; ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST; RMW=rmw_fastrtps_cpp
+FAIL case=generic-fixture-broken checklist_version=1 node=/demo_doctor_fixture:present topic=/demo_doctor/state:advertised_no_new_samples (required=1, observed=0, window=1.2s) action=/demo_doctor_action:server_present receipt=receipts/sample_generic_broken.md
+[exit code: 1]
+
+== AFTER: healthy fixture ==
+$ scripts/generic_demo.sh healthy receipts/sample_generic_healthy.md
+PREFLIGHT PASS: loopback-only network namespace (lo UP); dedicated ROS_DOMAIN_ID=197; ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST; RMW=rmw_fastrtps_cpp
+PASS case=generic-fixture-healthy checklist_version=1 node=/demo_doctor_fixture:present topic=/demo_doctor/state:new_samples_observed (required=1, observed=1, window=1.2s) action=/demo_doctor_action:server_present receipt=receipts/sample_generic_healthy.md
+[exit code: 0]

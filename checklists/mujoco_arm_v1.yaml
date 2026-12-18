@@ -1,0 +1,14 @@
+checklist_version: 1
+case_id: mujoco-arm-physics-healthy
+discovery_grace_s: 10.0
+sample_wait_s: 2.0
+expect:
+  node: /mujoco_sim_node
+  topic:
+    name: /joint_states_sim
+    type: sensor_msgs/msg/JointState
+    fresh_sample: true
+    min_samples: 5
+  action_server:
+    name: /compute_ik
+    type: ik_arm/action/ComputeIK

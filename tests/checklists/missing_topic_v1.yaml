@@ -1,0 +1,14 @@
+checklist_version: 1
+case_id: missing-topic
+discovery_grace_s: 1.0
+sample_wait_s: 0.8
+expect:
+  node: /demo_doctor_fixture
+  topic:
+    name: /demo_doctor_missing_topic
+    type: std_msgs/msg/String
+    fresh_sample: true
+    min_samples: 1
+  action_server:
+    name: /demo_doctor_action
+    type: example_interfaces/action/Fibonacci
