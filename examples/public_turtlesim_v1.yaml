@@ -1,0 +1,11 @@
+checklist_version: 1
+case_id: public-turtlesim-pose
+discovery_grace_s: 6.0
+sample_wait_s: 2.0
+expect:
+  node: /turtlesim
+  topic:
+    name: /turtle1/pose
+    type: turtlesim/msg/Pose
+    fresh_sample: true
+    min_samples: 3

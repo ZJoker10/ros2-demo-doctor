@@ -1,0 +1,11 @@
+checklist_version: 1
+case_id: public-demo-nodes-cpp-talker
+discovery_grace_s: 4.0
+sample_wait_s: 4.0
+expect:
+  node: /talker
+  topic:
+    name: /chatter
+    type: std_msgs/msg/String
+    fresh_sample: true
+    min_samples: 2
