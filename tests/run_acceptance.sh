@@ -303,9 +303,9 @@ NOISE_FORBIDDEN=(
   "private_noise_node"
   "/private_local_noise"
   "DEMO_DOCTOR_PRIVATE_CANARY"
-  "$(id -un)"
   "/tmp/"
   "/home/"
+  "/root/"
   "ROS_DOMAIN_ID"
   "ROS_LOG_DIR"
   "rmw_fastrtps_cpp"
@@ -314,6 +314,11 @@ NOISE_FORBIDDEN=(
   "2026-"
   "$(hostname)"
 )
+# "root" is a normal word in the receipt wording; only check the username
+# itself when it is something more specific than the CI container's root user.
+if [[ "$(id -un)" != "root" ]]; then
+  NOISE_FORBIDDEN+=("$(id -un)")
+fi
 if [[ "$LAST_RC" -eq 0 ]] \
   && output_has "PASS case=generic-fixture-healthy" \
   && receipt_has "$OUT/noise_private.md" 'Case ID: `generic-fixture-healthy`' \
