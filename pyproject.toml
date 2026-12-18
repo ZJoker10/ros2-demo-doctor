@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ros2-demo-doctor"
+dynamic = ["version"]
+description = "Bounded, read-only checklist checker for ROS 2 graphs"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "ROS 2 Demo Doctor contributors" }]
+keywords = ["ros2", "robotics", "diagnostics", "testing"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: System :: Monitoring",
+]
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+ros2-demo-doctor = "ros2_demo_doctor.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "ros2_demo_doctor.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["ros2_demo_doctor*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.coverage.run]
+source = ["ros2_demo_doctor"]

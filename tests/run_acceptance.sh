@@ -337,7 +337,66 @@ else
   bad "existing receipt is refused with exit 2 and left unchanged"
 fi
 
-# 13. Optional real MuJoCo arm simulator example: one healthy isolated run.
+# 13. JSON and JUnit receipts are valid, allowlisted, and deterministic.
+if run_expect 0 scripts/sandbox.sh -- /usr/bin/bash -c '
+  set -euo pipefail
+  fixture_log="$(mktemp /tmp/dd_fixture.XXXXXX.log)"
+  fixture_pid=""
+  cleanup() {
+    if [[ -n "$fixture_pid" ]]; then
+      kill "$fixture_pid" 2>/dev/null || true
+      wait "$fixture_pid" 2>/dev/null || true
+    fi
+    rm -f "$fixture_log"
+  }
+  trap cleanup EXIT
+  /usr/bin/python3.12 fixture_generic.py --mode healthy >"$fixture_log" 2>&1 &
+  fixture_pid=$!
+  /usr/bin/python3.12 doctor.py \
+    --checklist checklists/generic_fixture_healthy_v1.yaml \
+    --receipt receipts/acceptance/machine.json \
+    --format json \
+    --repro "scripts/check_generic.sh checklists/generic_fixture_healthy_v1.yaml receipts/repro_machine.json healthy"
+  rc_json=$?
+  /usr/bin/python3.12 doctor.py \
+    --checklist checklists/generic_fixture_healthy_v1.yaml \
+    --receipt receipts/acceptance/machine.xml \
+    --format junit \
+    --repro "scripts/check_generic.sh checklists/generic_fixture_healthy_v1.yaml receipts/repro_machine.xml healthy"
+  rc_junit=$?
+  if [[ "$rc_json" -ne 0 || "$rc_junit" -ne 0 ]]; then
+    exit 1
+  fi
+  exit 0
+' \
+  && output_has "PASS case=generic-fixture-healthy" \
+  && /usr/bin/python3.12 -c '
+import json, sys, xml.etree.ElementTree as ET
+
+with open(sys.argv[1], encoding="utf-8") as handle:
+    doc = json.load(handle)
+assert doc["tool"] == "ros2-demo-doctor"
+assert doc["case_id"] == "generic-fixture-healthy"
+assert doc["passed"] is True
+assert doc["checks"]["topic"]["outcome"] == "new_samples_observed"
+assert doc["checks"]["topic"]["observed_samples"] == 1
+assert doc["limits"]["subscriber_qos"]["reliability"] == "BEST_EFFORT"
+assert set(doc) == {
+    "schema_version", "tool", "case_id", "checklist_version",
+    "passed", "result", "scope", "checks", "limits", "repro",
+}
+root = ET.parse(sys.argv[2]).getroot()
+assert root.tag == "testsuite"
+assert root.attrib["tests"] == "1"
+assert root.attrib["failures"] == "0"
+assert root.find("testcase").attrib["name"] == "generic-fixture-healthy"
+' "$OUT/machine.json" "$OUT/machine.xml"; then
+  ok "JSON and JUnit receipts parse, preserve outcomes, and stay allowlisted"
+else
+  bad "JSON and JUnit receipts parse, preserve outcomes, and stay allowlisted"
+fi
+
+# 14. Optional real MuJoCo arm simulator example: one healthy isolated run.
 if [[ -z "${ARM_OVERLAY_SETUP:-}" || -z "${IK_SIM_PYTHON:-}" ]]; then
   skip "MuJoCo arm example (set ARM_OVERLAY_SETUP and IK_SIM_PYTHON to enable)"
 elif run_expect 0 scripts/check_mujoco.sh \

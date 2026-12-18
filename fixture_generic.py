@@ -24,9 +24,9 @@ import math
 import time
 
 import rclpy
+from example_interfaces.action import Fibonacci
 from rclpy.action import ActionServer
 from rclpy.node import Node
-from example_interfaces.action import Fibonacci
 from std_msgs.msg import String
 
 NODE_NAME = "demo_doctor_fixture"
