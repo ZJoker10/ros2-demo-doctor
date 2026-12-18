@@ -36,7 +36,8 @@ jobs:
       - name: Install sandbox and test tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends bubblewrap iproute2 python3-yaml python3-pytest
+          apt-get install -y --no-install-recommends \
+            bubblewrap iproute2 python3-yaml python3-pytest ros-jazzy-example-interfaces
           rm -rf /var/lib/apt/lists/*
       - name: Acceptance checks (MuJoCo skipped)
         shell: bash
